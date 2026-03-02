@@ -1,0 +1,89 @@
+<!DOCTYPE html><html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter for Charu ❤️</title><style>
+body{
+  margin:0;
+  background: linear-gradient(180deg,#0f172a,#020617,#000);
+  color:white;
+  font-family: 'Georgia', serif;
+  overflow-x:hidden;
+}
+
+.section{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+.card{
+  max-width:500px;
+  line-height:1.7;
+  font-size:20px;
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s ease;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.final{
+  font-size:26px;
+  color:#fbbf24;
+}
+
+.btn{
+  margin-top:20px;
+  padding:12px 20px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(45deg,#fb7185,#facc15);
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.heart{
+  font-size:40px;
+  animation:beat 1s infinite;
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+}
+
+</style></head>
+<body><div class="section"><div class="card show">Kabhi socha nahi tha ki ek simple sa din... kisi special insaan ki wajah se itna khoobsurat lagne lagega ✨</div></div><div class="section"><div class="card">Na plan tha... na intention... bas dheere dheere baatein hui... aur pata hi nahi chala kab aadat ban gayi 💫</div></div><div class="section"><div class="card">Log kehte hain Holi rangon ka festival hai…<br>Par is saal mujhe samajh aaya…<br>Kuch log khud hi rang hote hain 🎨</div></div><div class="section"><div class="card">Aur meri life ka sabse pyara rang…<br><b>tum ho Charu</b> ❤️</div></div><div class="section"><div class="card">Na ye website perfect hai…<br>Na main…<br>Par jo feel hai na… wo real hai 💘</div></div><div class="section">
+  <div class="card final">
+    <div class="heart">❤️</div>
+    Happy Holi Charu 🌈<br><br>
+    Agar kabhi life ek story bani…<br>
+    Toh usme main ek hi role chahunga…<br><br>
+    Tumhare saath rehne wala ❤️
+    <br><br>
+    <button class="btn" onclick="love()">Tap if you felt it 💌</button>
+    <div id="msg"></div>
+  </div>
+</div><script>
+// scroll reveal
+const cards=document.querySelectorAll('.card');
+window.addEventListener('scroll',()=>{
+  cards.forEach(c=>{
+    const top=c.getBoundingClientRect().top;
+    if(top<window.innerHeight-60) c.classList.add('show');
+  })
+})
+
+function love(){
+  document.getElementById('msg').innerHTML=
+  "Bas itna sa sach hai... mujhe tum pasand ho 💛";
+}
+</script></body>
+</html>

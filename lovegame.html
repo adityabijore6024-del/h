@@ -1,0 +1,145 @@
+<!DOCTYPE html><html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>game for my love 💖</title>
+<style>
+body{
+  margin:0;
+  font-family:system-ui;
+  text-align:center;
+  overflow:hidden;
+  color:#fff;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4,#fbc2eb);
+  background-size:400% 400%;
+  animation: gradientBG 12s ease infinite;
+}
+
+/* Soft moving gradient */
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.container{ padding-top:60px; }
+
+.card{
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding:30px;
+  border-radius:18px;
+  width:90%;
+  max-width:420px;
+  margin:auto;
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  border:1px solid rgba(255,255,255,0.2);
+}
+
+h1{ margin-bottom:10px; }
+
+button{
+  margin:8px;
+  padding:12px 18px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(45deg,#ff4d6d,#ff758f);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.25s;
+}
+button li{
+  list-style: none;
+}
+ button li a{
+  text-decoration: none;
+ }
+
+button:hover{
+  transform:scale(1.07);
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+#result{ margin-top:20px; font-size:18px; min-height:60px; }
+
+.final{
+  font-size:22px;
+  color:#fff;
+  margin-top:15px;
+  text-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+<body><div class="container">
+  <div class="card">
+    <h1>Charu's Quest 🎮</h1>
+    <p>Answer correctly to unlock secret ❤️</p><div id="game">
+  <p>Q1. Why are you so beutiful ?</p>
+  <button onclick="q1(true)">Bachh pan se hi hu</button>
+  <button onclick="q1(false)">Pata nhi </button>
+</div>
+
+<div id="result"></div>
+<div id="final" class="final"></div>
+
+  </div>
+</div>
+<script>
+let score = 0;
+
+function q1(ans){
+  if(ans) score++;
+  document.getElementById('game').innerHTML = `
+    <p>Q2. If you got the opportunity to marry by own choice, what would you do?</p>
+    <button onclick="q2(true)">Mujh se shadi</button>
+    <button onclick="q2(false)">Meri mummy ki bahu</button>
+  `;
+}
+
+function q2(ans){
+  if(ans) score++;
+  document.getElementById('game').innerHTML = `
+    <p>Q3. Why did I make this game?</p>
+    <button onclick="q3(true)">For someone special..😁</button>
+    <button onclick="q3(false)">Randomly</button>
+  `;
+}
+
+function q3(ans){
+  if(ans) score++;
+  document.getElementById('game').innerHTML = `
+    <p>Q4. Guess the password of my phone 🔑?</p>
+    <button onclick="finish(true)">0104</button>
+    <button onclick="finish(false)">2595</button>
+  `;
+}
+
+function finish(ans){
+  if(ans) score++;
+
+  document.getElementById('game').style.display='none';
+
+  if(score >= 2){
+    document.getElementById('final').innerHTML = `
+      🎉 SECRET UNLOCKED 🎉<br><br>
+      Happy Holi Charu 🌈❤️<br><br>
+      You just completed my heart's game... 🎮💘<br>
+      And you are the final winner 🏆<br><br>
+      So tell me honestly...<br>
+      You be my best friend forever...💖<br>
+      <button onclick="location.href='holi.html'">Click me</button>
+    `;
+  } else {
+    document.getElementById('final').innerHTML = `
+      You lost the game 😜<br>
+      But still won my heart ❤️<br>
+      <button onclick="location.href='holi.html'">Click me</button>
+    `;
+  }
+}
+</script>
+
+</body>
+</html>
